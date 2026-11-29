@@ -160,42 +160,76 @@
 
       <dl class="principles">
         <div>
-          <dt>Pessoas primeiro, com critério</dt>
-          <dd>One-on-ones recorrentes, PDI, feedback contínuo e calibração com evidências. Quem está começando ganha escopo real desde cedo.</dd>
+          <dt>Meço o sistema, não as pessoas</dt>
+          <dd>Métrica serve para achar gargalo e proteger o time de cobrança injusta, nunca para ranquear quem trabalha mais.</dd>
         </div>
         <div>
-          <dt>Cadência que o time reconhece</dt>
-          <dd>Conduzo planning, review e retro. O time sabe o que está entrando, por que, e o que aprendemos com o que saiu.</dd>
+          <dt>Pessoas primeiro, com critério</dt>
+          <dd>One-on-ones recorrentes, PDI, feedback contínuo e calibração com evidências. Quem está começando ganha escopo real desde cedo.</dd>
         </div>
         <div>
           <dt>Custo é requisito de arquitetura</dt>
           <dd>Toda solução de IA nasce com uma conta de custo. Escala sustentável é parte do design, não um ajuste posterior.</dd>
         </div>
         <div>
-          <dt>Tradução técnica para o executivo</dt>
-          <dd>Levo arquitetura e estratégia para diretoria e comitês executivos com a mesma clareza com que discuto um design com o time.</dd>
+          <dt>Dados na língua da diretoria</dt>
+          <dd>Levo métricas para a liderança como sistema, tendência, oportunidade, risco e um pedido claro de decisão.</dd>
         </div>
       </dl>
 
-      <div class="dora" aria-labelledby="dora-title">
-        <div class="dora-intro">
-          <h3 id="dora-title">Entrega medida com DORA</h3>
-          <p>Uso as métricas de entrega do DORA como linguagem comum entre time e liderança: velocidade só conta quando vem com estabilidade. Em times que usam IA para codar, a taxa de retrabalho é o primeiro alerta.</p>
+      <div class="metrics" aria-labelledby="metrics-title">
+        <div class="metrics-intro">
+          <h3 id="metrics-title">O painel que eu acompanho</h3>
+          <p>Seis frentes, com a nomenclatura de mercado, para trocar achismo por diagnóstico. As métricas marcadas como DORA são a base de vazão e estabilidade.</p>
         </div>
-        <div class="dora-groups">
-          <div class="dora-group">
-            <h4>Vazão</h4>
+
+        <div class="metrics-grid">
+          <div class="metric-group">
+            <h4>Fluxo e produtividade</h4>
             <ul>
-              <li><strong>Lead time de mudanças</strong><span>do commit à produção</span></li>
-              <li><strong>Frequência de deploy</strong><span>com que frequência entregamos</span></li>
-              <li><strong>Tempo de recuperação</strong><span>da falha ao serviço restabelecido</span></li>
+              <li><strong>Lead Time for Changes <em>DORA</em></strong><span>do primeiro commit à produção</span></li>
+              <li><strong>Deployment Frequency <em>DORA</em></strong><span>lotes pequenos, deploy como rotina</span></li>
+              <li><strong>Cycle Time</strong><span>tempo de desenvolvimento ativo</span></li>
+              <li><strong>WIP</strong><span>limite de trabalho em paralelo</span></li>
+              <li><strong>Flow Efficiency</strong><span>tempo ativo contra tempo em fila</span></li>
             </ul>
           </div>
-          <div class="dora-group">
-            <h4>Estabilidade</h4>
+          <div class="metric-group">
+            <h4>Qualidade e estabilidade</h4>
             <ul>
-              <li><strong>Taxa de falha de mudanças</strong><span>deploys que geram incidente ou rollback</span></li>
-              <li><strong>Taxa de retrabalho</strong><span>deploys não planejados para corrigir produção</span></li>
+              <li><strong>Change Failure Rate <em>DORA</em></strong><span>deploys que geram falha ou rollback</span></li>
+              <li><strong>Rework Rate <em>DORA</em></strong><span>entregas que voltam para correção</span></li>
+              <li><strong>Bug Density</strong><span>hotspots onde os defeitos se concentram</span></li>
+            </ul>
+          </div>
+          <div class="metric-group">
+            <h4>Arquitetura e evolução técnica</h4>
+            <ul>
+              <li><strong>Pain Score</strong><span>complexidade cruzada com frequência de mudança</span></li>
+              <li><strong>Coupling Factor</strong><span>dependência entre módulos e entre times</span></li>
+            </ul>
+          </div>
+          <div class="metric-group">
+            <h4>Confiabilidade e SRE</h4>
+            <ul>
+              <li><strong>MTTR <em>DORA</em></strong><span>tempo para restaurar o serviço</span></li>
+              <li><strong>MTTD</strong><span>tempo até o time perceber a falha</span></li>
+              <li><strong>SLOs e Error Budget</strong><span>quanto risco podemos gastar inovando</span></li>
+            </ul>
+          </div>
+          <div class="metric-group">
+            <h4>Pessoas e cultura</h4>
+            <ul>
+              <li><strong>Team Mood Index</strong><span>indicador antecedente de burnout e saída</span></li>
+              <li><strong>Bus Factor</strong><span>conhecimento distribuído, sem heróis</span></li>
+            </ul>
+          </div>
+          <div class="metric-group">
+            <h4>IA no ciclo de software</h4>
+            <ul>
+              <li><strong>AI Adoption Rate</strong><span>uso de IA distribuído pelo time</span></li>
+              <li><strong>Review Efficiency</strong><span>se a IA reduz o tempo de code review</span></li>
+              <li><strong>Context Collapse</strong><span>código aceito sem ser entendido</span></li>
             </ul>
           </div>
         </div>
@@ -203,28 +237,28 @@
 
       <div class="methods">
         <div>
-          <h3>Engenharia de IA</h3>
-          <p>Evals antes do deploy, observabilidade dos agentes em produção e custo por conversa acompanhado como métrica de produto.</p>
-        </div>
-        <div>
           <h3>Planejamento e fluxo</h3>
-          <p>OKRs, roadmap Now, Next e Later, Scrum e Kanban, com cycle time, WIP e throughput para enxergar gargalos.</p>
+          <p>OKRs, roadmap Now, Next e Later, Scrum e Kanban com limite de WIP. Conduzo planning, review e retro das squads.</p>
         </div>
         <div>
           <h3>Organização de times</h3>
-          <p>Team Topologies para definir fronteiras entre squads de produto e plataforma e reduzir dependências.</p>
-        </div>
-        <div>
-          <h3>Confiabilidade</h3>
-          <p>SLIs e SLOs, observabilidade, gestão de incidentes e postmortems sem culpa.</p>
+          <p>Team Topologies para definir fronteiras entre squads de produto e plataforma e reduzir acoplamento entre times.</p>
         </div>
         <div>
           <h3>Decisão técnica</h3>
           <p>ADRs, desenhos HLA e HLD e passagem por comitê de arquitetura antes de decisões estruturais.</p>
         </div>
         <div>
-          <h3>Onboarding</h3>
-          <p>Quem chega entrega em produção nos primeiros dias, com contexto, acesso e um par para cada etapa.</p>
+          <h3>Dívida técnica</h3>
+          <p>Priorizada por hotspots e Pain Score, para refatorar onde o time mais perde tempo, com argumento que produto entende.</p>
+        </div>
+        <div>
+          <h3>Entrega segura</h3>
+          <p>PRs pequenos, feature flags, canary deploys, rollback rápido e postmortems sem culpa.</p>
+        </div>
+        <div>
+          <h3>Engenharia de IA</h3>
+          <p>Evals antes do deploy, observabilidade dos agentes em produção, custo por conversa como métrica e revisão humana do que a IA gera.</p>
         </div>
       </div>
     </section>
