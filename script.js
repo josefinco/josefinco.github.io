@@ -1,117 +1,23 @@
-// Preloader
-window.onload = function() {
-  typeWriter(document.querySelector('.loading'), 75);
-  setTimeout(function() {
-    var preloader = document.getElementById('loader');
-    if( !preloader.classList.contains('done') )
-    {
-      preloader.classList.add('done');
-      typeWriter(titulo);
-    }
-  }, 1100)
-}
+// Borda da barra superior ao rolar
+const topbar = document.querySelector('.topbar');
+const onScroll = () => topbar.classList.toggle('scrolled', window.scrollY > 8);
+window.addEventListener('scroll', onScroll, { passive: true });
+onScroll();
 
-// animação POPUP
-var elementos = document.querySelectorAll('.popup')
-let array = Array.from(elementos);
-array.forEach((item,index) => {
-  item.addEventListener('mouseenter', event => {
-    if(index%2==0){
-      item.lastElementChild.classList.toggle("showup");
-    }else{
-      item.lastElementChild.classList.toggle("showdown");
-    }
-  })
-});
+// Destaca a seção atual no menu
+const links = [...document.querySelectorAll('.topbar nav a')];
+const sections = links
+  .map(a => document.querySelector(a.getAttribute('href')))
+  .filter(Boolean);
 
-array.forEach(item => {
-  item.addEventListener('mouseleave', event => {
-    item.lastElementChild.classList.remove("showup");
-    item.lastElementChild.classList.remove("showdown");
-  })
-});
-
-// Debounce Scroll/Whell
-const debounce = function(func, wait, immediate) {
-  let timeout;
-  return function(...args) {
-    const context = this;
-    const later = function () {
-      timeout = null;
-      if (!immediate) func.apply(context, args);
-    };
-    const callNow = immediate && !timeout;
-    clearTimeout(timeout);
-    timeout = setTimeout(later, wait);
-    if (callNow) func.apply(context, args);
-  };
-};
-
-
-// Animação Scroll
-const target = document.querySelectorAll('[data-anime]');
-const textTarget = document.querySelectorAll('[data-animetext]');
-const animationClass = 'animate';
-const animationTextClass = 'animetext';
-var windowPage = document.querySelector('.outer-wrapper')
-
-function animate() {
-
-  
-  var parentPos = document.querySelector('.outer-wrapper').getBoundingClientRect(),
-  childPos = document.querySelector('.wrapper').getBoundingClientRect(),
-    relativePos = {};
-    relativePos.left = childPos.left - parentPos.left;
-    const windowTop = (Math.abs(relativePos.left * 3) / 4) ;
-
-    textTarget.forEach(function(element, index){
-      relativeTargetPos =  element.getBoundingClientRect().left - parentPos.left;
-      const targetTop = Math.abs(relativeTargetPos);
-      if (windowTop > targetTop){
-
-        setTimeout(() => element.classList.add(animationTextClass), 150*index )
-
-      }else{
-        element.classList.remove(animationTextClass);
-      }
-
-    })
-
-    target.forEach(function(element){
-     relativeTargetPos =  element.getBoundingClientRect().left - parentPos.left;
-      const targetTop = Math.abs(relativeTargetPos);
-      if (windowTop > targetTop){
-        element.classList.add(animationClass);
-      }else{
-        element.classList.remove(animationClass);
-      }
-
-    })
-
-  
-}
-
-animate();
-
-windowPage.addEventListener('wheel', debounce(function(){
-  animate();
-}, 200));
-
-
-windowPage.addEventListener('touchmove', debounce(function(){
-  animate();
-}, 200));
-
-
-
-// Animação máquina de escrever
-const titulo = document.querySelector('.apresentacao-titulo');
-
-function typeWriter(elemento, tempo){
-const textoArray = elemento.innerHTML.split('');
-elemento.innerHTML = '';
-textoArray.forEach((letra, index) => {
-  setTimeout(() => elemento.innerHTML += letra, tempo*index )
-});
-
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      links.forEach(a =>
+        a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id)
+      );
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  sections.forEach(s => observer.observe(s));
 }
