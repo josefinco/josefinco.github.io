@@ -1,117 +1,85 @@
-// Preloader
-window.onload = function() {
-  typeWriter(document.querySelector('.loading'), 75);
-  setTimeout(function() {
-    var preloader = document.getElementById('loader');
-    if( !preloader.classList.contains('done') )
-    {
-      preloader.classList.add('done');
-      typeWriter(titulo);
-    }
-  }, 1100)
-}
+(function () {
+  document.documentElement.classList.add("js");
 
-// animação POPUP
-var elementos = document.querySelectorAll('.popup')
-let array = Array.from(elementos);
-array.forEach((item,index) => {
-  item.addEventListener('mouseenter', event => {
-    if(index%2==0){
-      item.lastElementChild.classList.toggle("showup");
-    }else{
-      item.lastElementChild.classList.toggle("showdown");
-    }
-  })
-});
+  // Ano no rodapé e anos de experiência calculados a partir do ano de início
+  var now = new Date().getFullYear();
+  var ano = document.getElementById("ano");
+  if (ano) ano.textContent = now;
+  document.querySelectorAll("[data-since]").forEach(function (el) {
+    var since = parseInt(el.getAttribute("data-since"), 10);
+    if (since) el.textContent = now - since + "+";
+  });
 
-array.forEach(item => {
-  item.addEventListener('mouseleave', event => {
-    item.lastElementChild.classList.remove("showup");
-    item.lastElementChild.classList.remove("showdown");
-  })
-});
+  // Menu mobile
+  var toggle = document.querySelector(".nav-toggle");
+  var menu = document.getElementById("menu");
+  if (toggle && menu) {
+    toggle.addEventListener("click", function () {
+      var open = menu.classList.toggle("open");
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+    });
+    menu.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        menu.classList.remove("open");
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.setAttribute("aria-label", "Abrir menu");
+      });
+    });
+  }
 
-// Debounce Scroll/Whell
-const debounce = function(func, wait, immediate) {
-  let timeout;
-  return function(...args) {
-    const context = this;
-    const later = function () {
-      timeout = null;
-      if (!immediate) func.apply(context, args);
-    };
-    const callNow = immediate && !timeout;
-    clearTimeout(timeout);
-    timeout = setTimeout(later, wait);
-    if (callNow) func.apply(context, args);
+  // Borda do header ao rolar
+  var header = document.querySelector(".site-header");
+  var onScroll = function () {
+    if (header) header.classList.toggle("scrolled", window.scrollY > 8);
   };
-};
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
 
+  if (!("IntersectionObserver" in window)) {
+    document.querySelectorAll(".reveal").forEach(function (el) {
+      el.classList.add("visible");
+    });
+    return;
+  }
 
-// Animação Scroll
-const target = document.querySelectorAll('[data-anime]');
-const textTarget = document.querySelectorAll('[data-animetext]');
-const animationClass = 'animate';
-const animationTextClass = 'animetext';
-var windowPage = document.querySelector('.outer-wrapper')
+  // Animação de entrada dos blocos
+  var revealObserver = new IntersectionObserver(
+    function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+  );
+  document.querySelectorAll(".reveal").forEach(function (el) {
+    revealObserver.observe(el);
+  });
 
-function animate() {
-
-  
-  var parentPos = document.querySelector('.outer-wrapper').getBoundingClientRect(),
-  childPos = document.querySelector('.wrapper').getBoundingClientRect(),
-    relativePos = {};
-    relativePos.left = childPos.left - parentPos.left;
-    const windowTop = (Math.abs(relativePos.left * 3) / 4) ;
-
-    textTarget.forEach(function(element, index){
-      relativeTargetPos =  element.getBoundingClientRect().left - parentPos.left;
-      const targetTop = Math.abs(relativeTargetPos);
-      if (windowTop > targetTop){
-
-        setTimeout(() => element.classList.add(animationTextClass), 150*index )
-
-      }else{
-        element.classList.remove(animationTextClass);
-      }
-
-    })
-
-    target.forEach(function(element){
-     relativeTargetPos =  element.getBoundingClientRect().left - parentPos.left;
-      const targetTop = Math.abs(relativeTargetPos);
-      if (windowTop > targetTop){
-        element.classList.add(animationClass);
-      }else{
-        element.classList.remove(animationClass);
-      }
-
-    })
-
-  
-}
-
-animate();
-
-windowPage.addEventListener('wheel', debounce(function(){
-  animate();
-}, 200));
-
-
-windowPage.addEventListener('touchmove', debounce(function(){
-  animate();
-}, 200));
-
-
-
-// Animação máquina de escrever
-const titulo = document.querySelector('.apresentacao-titulo');
-
-function typeWriter(elemento, tempo){
-const textoArray = elemento.innerHTML.split('');
-elemento.innerHTML = '';
-textoArray.forEach((letra, index) => {
-  setTimeout(() => elemento.innerHTML += letra, tempo*index )
-});
-
-}
+  // Destaque do item de menu da seção atual
+  var links = {};
+  document.querySelectorAll(".nav a[href^='#']").forEach(function (a) {
+    links[a.getAttribute("href").slice(1)] = a;
+  });
+  var sectionObserver = new IntersectionObserver(
+    function (entries) {
+      entries.forEach(function (entry) {
+        var link = links[entry.target.id];
+        if (!link || link.classList.contains("nav-cta")) return;
+        if (entry.isIntersecting) {
+          Object.keys(links).forEach(function (k) {
+            links[k].classList.remove("active");
+          });
+          link.classList.add("active");
+        }
+      });
+    },
+    { rootMargin: "-45% 0px -50% 0px" }
+  );
+  document.querySelectorAll("main section[id]").forEach(function (s) {
+    sectionObserver.observe(s);
+  });
+})();

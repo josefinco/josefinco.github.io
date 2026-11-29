@@ -1,263 +1,352 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>José Finco - Developer</title>
-    <link rel="icon" href="img/icon-title.png" type="image/x-icon" />
-    <link rel="stylesheet" type="text/css" href="css/style.css" />
-    <link rel="stylesheet" type="text/css" href="css/loader.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+    <title>José Finco · Integrações e Software para Contact Center</title>
+    <meta
+      name="description"
+      content="José Finco — profissional de tecnologia desde 2012. Coordenação técnica, desenvolvimento de integrações e software para operações de Contact Center (Avaya, POM, IVR), com Java, Spring, .NET, Python e mensageria."
+    />
+    <meta name="author" content="José Finco" />
+    <meta name="theme-color" content="#0b1220" />
+
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content="José Finco · Integrações e Software para Contact Center" />
+    <meta
+      property="og:description"
+      content="Coordenação técnica, integrações e desenvolvimento de software para Contact Center. Desde 2012 em tecnologia."
+    />
+    <meta property="og:url" content="https://josefinco.github.io/" />
+    <meta property="og:locale" content="pt_BR" />
+
+    <link rel="icon" href="img/icon-title.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "José Finco",
+        "url": "https://josefinco.github.io/",
+        "jobTitle": "Coordenador de Serviços Customizados",
+        "worksFor": { "@type": "Organization", "name": "365TI" },
+        "alumniOf": [
+          { "@type": "EducationalOrganization", "name": "Universidade Nove de Julho" },
+          { "@type": "EducationalOrganization", "name": "ETEC Albert Einstein" }
+        ],
+        "knowsAbout": ["Contact Center", "Avaya", "Avaya POM", "IVR", "Java", "Spring", ".NET", "Python", "RabbitMQ", "Kafka", "Integração de sistemas"],
+        "sameAs": [
+          "https://br.linkedin.com/in/jos%C3%A9-finco-339335a1",
+          "https://github.com/josefinco"
+        ]
+      }
+    </script>
   </head>
   <body>
-    <div class="loader-body" id="loader">
-      <h1 class="loading">Loading...</h1>
-      <div class="loader">
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#inicio" class="brand" aria-label="José Finco, início">
+          <span class="brand-mark" aria-hidden="true">JF</span>
+          <span class="brand-name">José Finco</span>
+        </a>
+        <button class="nav-toggle" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
+          <span></span><span></span><span></span>
+        </button>
+        <nav id="menu" class="nav" aria-label="Principal">
+          <a href="#sobre">Sobre</a>
+          <a href="#atuacao">Atuação</a>
+          <a href="#experiencia">Experiência</a>
+          <a href="#projetos">Projetos</a>
+          <a href="#contato" class="nav-cta">Contato</a>
+        </nav>
       </div>
-    </div>
-    <div class="outer-wrapper">
-      <div class="wrapper">
-        <div class="sidenav">
-          <a href="https://br.linkedin.com/in/jos%C3%A9-finco-339335a1">
-            <img
-              src="img/icon-linkedin.png"
-              class="sidenav-icons"
-              alt="Icone Linkedin"
-              title="Linkedin"
-          /></a>
-          <a href="mailto:josefinco_@hotmail.com">
-            <img
-              src="img/icon-email.png"
-              class="sidenav-icons"
-              alt="Icone email"
-              title="Whatsapp"
-            />
-          </a>
-          <a
-            href="https://api.whatsapp.com/send?phone=5511944432365&text=Ol%C3%A1,%20Estou%20entrando%20em%20contatos%20atrav%C3%A9s%20da%20sua%20p%C3%A1gina"
-          >
-            <img
-              src="img/icon-whatsapp.png"
-              class="sidenav-icons"
-              alt="Icone whatsapp"
-              title="Whatsapp"
-          /></a>
-          <a href="https://github.com/josefinco">
-            <img
-              src="img/icon-github.png"
-              class="sidenav-icons"
-              alt="Icone Github"
-          /></a>
-        </div>
-        <div class="slide one">
-          <div class="apresentacao">
-            <img
-              src="img/img-perfil.jpeg"
-              class="apresentacao-img-pefil"
-              alt="Foto Perfil"
-            />
-            <h1 class="apresentacao-titulo">Oi 👋, Eu sou o Zé!</h1>
-            <p class="apresentacao-descrição">
-              Pai de menina, desenvolvedor e amante de técnologia!
+    </header>
+
+    <main id="conteudo">
+      <!-- HERO -->
+      <section id="inicio" class="hero">
+        <div class="container hero-grid">
+          <div class="hero-text">
+            <p class="eyebrow">Coordenador de Serviços Customizados · 365TI</p>
+            <h1>
+              Tecnologia que conecta o <span class="accent">atendimento</span> ao negócio.
+            </h1>
+            <p class="lead">
+              Desde 2012 em tecnologia, do suporte de telecom ao desenvolvimento de software.
+              Coordeno e entrego integrações e aplicações sob medida para operações de
+              <strong>Contact Center</strong>, unindo plataformas Avaya a sistemas de negócio com
+              Java, .NET, Python e mensageria.
             </p>
-            <p class="apresentacao-sobre">
-              Apaixonado por viagens, estudos, tecnologias e inovações 
-              <p class="apresentacao-sobre">Em constante aprendizado!</p>
-            </p>
-          </div>
-        </div>
-        <div class="slide two">
-          <div class="container-about">
-            <div class="textabout">
-              <h1>
-                Sobre mim:
-               </h1>
-               <div >
-               <p data-animetext="writter">Bom, eu sou o José Finco ou Zé para os que me conhecem</p>
-               <p data-animetext="writter">Jogador de MMORPG e entusiasta de tecnologia</p>
-               <p data-animetext="writter">Sou formado técnico em sistemas pela ETEC Albert Einstein e graduado em gestão de tecnologia da informação pela universidade Nove de Julho.</p>
-               <p data-animetext="writter"> Desde 2012 trabalho na área de tecnologia e atuei em diversas áreas como suporte e manutenção de sistemas, arquitetura e desenho de soluções, planejamento, execução, implantação e monitoramento de sistemas.</p>
-               <p data-animetext="writter">Nos últimos anos me apaixonei pela área de desenvolvimento. Com muita força de vontade, determinação e dedicação juntamente com a bagagem que adquiri (e algumas noites sem dormir estudando rs) , atualmente, consigo colocar minhas ideias em prática e entregar projetos para auxiliar meus clientes em diversas funções e necessidades.</p>
-               <p data-animetext="writter">Atuo com algumas das principais tecnologias do mercado entre elas destaco Java, minha linguagem principal.</p>
-               <p data-animetext="writter">Trabalho em equipe, autogerenciamento, compromissado com a entrega e sempre com fome de conhecimento (Nenhuma tecnologia é tão ruim que não merece pelo menos uma lida rápida em sua documentação).</p>
-               <p data-animetext="writter">Meu propósito é sempre buscar aprendizado e me aperfeiçoar pessoalmente e profissionalmente.</p>
-              </div>
-               <img src="/img/img-about.png" alt="Imagem about" srcset="" class="imagem-about" data-anime="bot">
-             </div>
-           </div>
-        </div>
-
-        <div class="slide three">
-          <h1>Histórico</h1>
-          <ul class="timeline" >
-            <!-- Item 1 -->
-            <li>
-              <div class="direction-r">
-                <div class="flag-wrapper">
-                  <span class="flag">365TI</span>
-                  <span class="time-wrapper"><span class="time">2021 - Até o momento</span></span>
-                </div>
-                <div class="desc">Coordenador de serviços customizados
-                </div>
-              </div>
-            </li>
-
-            <li>
-              <div class="direction-l">
-                <div class="flag-wrapper">
-                  <span class="flag">365TI</span>
-                  <span class="time-wrapper"><span class="time">2019 - 2021</span></span>
-                </div>
-                <div class="desc">Especialista em Telecomunicações
-                </div>
-              </div>
-            </li>
-
-            <!-- Item 2 -->
-            <li>
-              <div class="direction-r">
-                <div class="flag-wrapper">
-                  <span class="flag">Telesul</span>
-                  <span class="time-wrapper"><span class="time">2015 - 2019</span></span>
-                </div>
-                <div class="desc">Analista de Telecomunicações Pleno
-                </div>
-              </div>
-            </li>
-            
-            <!-- Item 3 -->
-            <li>
-              <div class="direction-l">
-                <div class="flag-wrapper">
-                  <span class="flag">Hewlett-Packard / GNDI</span>
-                  <span class="time-wrapper"><span class="time">2014 - 2015</span></span>
-                </div>
-                <div class="desc">Analista de Telecomunicações Pleno (Avaya e aplicações).
-                </div>
-              </div>
-            </li>
-
-            <!-- Item 4 -->
-            <li>
-              <div class="direction-r">
-                <div class="flag-wrapper">
-                  <span class="flag">PSM Companny / GNDI</span>
-                  <span class="time-wrapper"><span class="time">2014</span></span>
-                </div>
-                <div class="desc">Analista de Telecomunicações Pleno: (Avaya e aplicações).
-                </div>
-              </div>
-            </li>
-
-            <!-- Item 5 -->
-            <li>
-              <div class="direction-l">
-                <div class="flag-wrapper">
-                  <span class="flag">Telesul / GNDI</span>
-                  <span class="time-wrapper"><span class="time">2012 - 2014</span></span>
-                </div>
-                <div class="desc">Analista de Telecomunicações Jr.
-                </div>
-              </div>
-            </li>
-          </ul>
-         
-        </div> 
-        <div class="slide four">
-          <div class="container">
-            <div class="icones">
-              <div class="popup">
-                <img  
-                src="img/icon-avaya.png"
-                alt="Icone Avaya" class="icones-img"/>
-                <span class="popuptext" id="myPopup">Aplicações Avaya, Parque Aura como um todo, gravadores, ferramentas de relatório, EPM/POM e integrações</span>
-              </div>
-              <div class="popup">
-                <img  
-                src="img/icons-ivr.png"
-                alt="Icone Ivr" class="icones-img"/>
-                <span class="popuptext" id="myPopup">IVR VXML CXML</span>
-              </div>
-              <div class="popup">
-                <img  
-                src="img/icon-java.png"
-                alt="Icone java" class="icones-img"/>
-                <span class="popuptext" id="myPopup">JAVA 8</span>
-              </div>
-              <div class="popup">
-                <img  
-                src="img/icon-spring.png"
-                alt="Icone Spring" class="icones-img"/>
-                <span class="popuptext" id="myPopup">Framework Spring</span>
-              </div>
-              <div class="popup">
-                <img  
-                src="img/icon-maven.png"
-                alt="Icone maven" class="icones-img"/>
-                <span class="popuptext" id="myPopup">Gerenciador de depêndencias Maven</span>
-              </div>
-              <div class="popup">
-                <img  
-                src="img/icon-github.png"
-                alt="Icone github" class="icones-img"/>
-                <span class="popuptext" id="myPopup">Versionamento Github</span>
-              </div>
-              <div class="popup">
-                <img  
-                src="img/icon-mongodb.png"
-                alt="Icone mongodb" class="icones-img"/>
-                <span class="popuptext" id="myPopup">Bancos relacionais e não relacionais com mongo</span>
-              </div>
-              <div class="popup">
-                <img  
-                src="img/icon-mysql.png"
-                alt="Icone mysql" class="icones-img"/>
-                <span class="popuptext" id="myPopup">Bancos Relacionais com Mysql</span>
-              </div>
-              <div class="popup">
-                <img  
-                src="img/icon-tomcat.png"
-                alt="Icone tomcat" class="icones-img"/>
-                <span class="popuptext" id="myPopup">Tomcat Webserver</span>
-              </div>
-              <div class="popup">
-                <img  
-                src="img/icon-centos.png"
-                alt="Icone Centos" class="icones-img"/>
-                <span class="popuptext" id="myPopup">CentOS e sistemas Redhat based</span>
-              </div>
-              <div class="popup">
-                <img  
-                src="img/icon-windows.png"
-                alt="Icone Windows" class="icones-img"/>
-                <span class="popuptext" id="myPopup">Windows Server</span>
-              </div>
-              <div class="popup">
-                <img  
-                src="img/icon-rabbitmq.png"
-                alt="Icone rabbitmq" class="icones-img"/>
-                <span class="popuptext" id="myPopup">Serviço de mensageria com RabbitMq</span>
-              </div>
-              <div class="popup">
-                <img  
-                src="img/icons-agile.png"
-                alt="Icone Agile" class="icones-img"/>
-                <span class="popuptext" id="myPopup">Metodologia ágil juntamente ao framework Scrum</span>
-              </div>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#contato">Vamos conversar</a>
+              <a class="btn btn-ghost" href="https://br.linkedin.com/in/jos%C3%A9-finco-339335a1" target="_blank" rel="noopener">
+                Ver LinkedIn
+              </a>
             </div>
-              <div class="TITULO">
-                  <p>SKILLS</p>
-              </div>
+            <ul class="hero-stats" aria-label="Destaques">
+              <li><strong data-since="2012">14+</strong><span>anos em tecnologia</span></li>
+              <li><strong>CX</strong><span>Contact Center e telecom</span></li>
+              <li><strong>E2E</strong><span>do desenho à operação</span></li>
+            </ul>
           </div>
+
+          <div class="hero-photo">
+            <!--
+              Para usar uma foto profissional, salve-a como img/foto-profissional.jpg
+              (quadrada, ao menos 600x600). Sem o arquivo, o monograma "JF" é exibido.
+            -->
+            <div class="avatar">
+              <img
+                src="img/foto-profissional.jpg"
+                alt="Foto de José Finco"
+                width="320"
+                height="320"
+                onerror="this.remove()"
+              />
+              <span class="avatar-fallback" aria-hidden="true">JF</span>
+            </div>
+            <div class="code-card" aria-hidden="true">
+              <span class="c-key">const</span> ze = {<br />
+              &nbsp;&nbsp;foco: <span class="c-str">"integrações + CX"</span>,<br />
+              &nbsp;&nbsp;stack: [<span class="c-str">"Java"</span>, <span class="c-str">".NET"</span>, <span class="c-str">"Python"</span>],<br />
+              &nbsp;&nbsp;aprendendo: <span class="c-key">true</span><br />
+              };
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SOBRE -->
+      <section id="sobre" class="section">
+        <div class="container two-col">
+          <div>
+            <p class="section-kicker">Sobre</p>
+            <h2>Visão de infraestrutura, mão na massa em código.</h2>
+          </div>
+          <div class="prose reveal">
+            <p>
+              Comecei em 2012 como analista de telecomunicações e passei por suporte e
+              manutenção de sistemas, arquitetura e desenho de soluções, planejamento,
+              implantação e monitoramento. Essa base em ambientes críticos de atendimento
+              é o que hoje sustenta meu trabalho com desenvolvimento.
+            </p>
+            <p>
+              Atualmente coordeno a frente de <strong>serviços customizados</strong>: entendo
+              a necessidade do cliente, desenho a solução, conduzo o time e participo da
+              construção das integrações, conectando discadores, URAs e plataformas de
+              Contact Center a CRMs, filas de mensageria e APIs de terceiros.
+            </p>
+            <p>
+              Gosto de trabalho em equipe, autogestão e compromisso com a entrega. Acredito
+              que nenhuma tecnologia merece ser descartada sem ao menos uma leitura da
+              documentação.
+            </p>
+            <dl class="education">
+              <div>
+                <dt>Gestão da Tecnologia da Informação</dt>
+                <dd>Universidade Nove de Julho (Uninove)</dd>
+              </div>
+              <div>
+                <dt>Técnico em Sistemas</dt>
+                <dd>ETEC Albert Einstein</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <!-- ATUAÇÃO -->
+      <section id="atuacao" class="section section-alt">
+        <div class="container">
+          <p class="section-kicker">Atuação</p>
+          <h2>Onde eu gero valor</h2>
+          <div class="cards">
+            <article class="card reveal">
+              <div class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M8 7 3 12l5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>
+              </div>
+              <h3>Integrações e back-end</h3>
+              <p>APIs REST e serviços em Java/Spring, C#/.NET e Python, com mensageria assíncrona via RabbitMQ e Kafka.</p>
+            </article>
+            <article class="card reveal">
+              <div class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2" y="14" width="5" height="6" rx="1.5"/><rect x="17" y="14" width="5" height="6" rx="1.5"/></svg>
+              </div>
+              <h3>Contact Center e CX</h3>
+              <p>Ecossistema Avaya Aura, POM/EPM, gravadores e relatórios; URAs em VXML/CCXML e integração de discadores.</p>
+            </article>
+            <article class="card reveal">
+              <div class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6.5 6.5 0 0 1 3.5 6"/></svg>
+              </div>
+              <h3>Coordenação técnica</h3>
+              <p>Levantamento com o cliente, desenho de solução, priorização e acompanhamento das entregas com Scrum.</p>
+            </article>
+            <article class="card reveal">
+              <div class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/></svg>
+              </div>
+              <h3>Infraestrutura e operação</h3>
+              <p>Linux (RHEL/CentOS), Windows Server e Tomcat; implantação, monitoramento e sustentação de ambientes críticos.</p>
+            </article>
+          </div>
+
+          <div class="stack reveal">
+            <h3 class="stack-title">Stack</h3>
+            <ul class="chips" aria-label="Tecnologias">
+              <li>Java</li><li>Spring</li><li>Maven</li><li>C# / .NET</li><li>Python</li><li>FastAPI</li>
+              <li>TypeScript</li><li>React</li><li>Flutter</li><li>RabbitMQ</li><li>Kafka</li>
+              <li>MongoDB</li><li>MySQL</li><li>Avaya Aura</li><li>Avaya POM / EPM</li>
+              <li>VXML / CCXML</li><li>Tomcat</li><li>Linux RHEL / CentOS</li><li>Windows Server</li>
+              <li>Git / GitHub</li><li>Scrum</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- EXPERIÊNCIA -->
+      <section id="experiencia" class="section">
+        <div class="container">
+          <p class="section-kicker">Experiência</p>
+          <h2>Trajetória</h2>
+          <ol class="timeline">
+            <li class="reveal">
+              <div class="tl-when">2021 — atual</div>
+              <div class="tl-body">
+                <h3>Coordenador de Serviços Customizados</h3>
+                <p class="tl-org">365TI</p>
+                <p>Coordenação de projetos e serviços sob medida para Contact Center: desenho de soluções, integrações e desenvolvimento de aplicações.</p>
+              </div>
+            </li>
+            <li class="reveal">
+              <div class="tl-when">2019 — 2021</div>
+              <div class="tl-body">
+                <h3>Especialista em Telecomunicações</h3>
+                <p class="tl-org">365TI</p>
+              </div>
+            </li>
+            <li class="reveal">
+              <div class="tl-when">2015 — 2019</div>
+              <div class="tl-body">
+                <h3>Analista de Telecomunicações Pleno</h3>
+                <p class="tl-org">Telesul</p>
+              </div>
+            </li>
+            <li class="reveal">
+              <div class="tl-when">2014 — 2015</div>
+              <div class="tl-body">
+                <h3>Analista de Telecomunicações Pleno</h3>
+                <p class="tl-org">Hewlett-Packard · cliente GNDI</p>
+                <p>Plataforma Avaya e aplicações.</p>
+              </div>
+            </li>
+            <li class="reveal">
+              <div class="tl-when">2014</div>
+              <div class="tl-body">
+                <h3>Analista de Telecomunicações Pleno</h3>
+                <p class="tl-org">PSM Company · cliente GNDI</p>
+                <p>Plataforma Avaya e aplicações.</p>
+              </div>
+            </li>
+            <li class="reveal">
+              <div class="tl-when">2012 — 2014</div>
+              <div class="tl-body">
+                <h3>Analista de Telecomunicações Jr.</h3>
+                <p class="tl-org">Telesul · cliente GNDI</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- PROJETOS -->
+      <section id="projetos" class="section section-alt">
+        <div class="container">
+          <p class="section-kicker">Projetos</p>
+          <h2>Código aberto e laboratórios</h2>
+          <p class="section-intro">Uma seleção de repositórios públicos, com foco em integrações para Contact Center.</p>
+          <div class="projects">
+            <a class="project reveal" href="https://github.com/josefinco/PomEventQueue" target="_blank" rel="noopener">
+              <h3>PomEventQueue</h3>
+              <p>Integração do Avaya POM com fila RabbitMQ para processar eventos de campanhas de forma assíncrona.</p>
+              <ul class="tags"><li>Java</li><li>RabbitMQ</li><li>Avaya POM</li></ul>
+            </a>
+            <a class="project reveal" href="https://github.com/josefinco/HermesConsumer" target="_blank" rel="noopener">
+              <h3>HermesConsumer</h3>
+              <p>Consumer Kafka para eventos do Avaya POM.</p>
+              <ul class="tags"><li>Java</li><li>Kafka</li><li>Avaya POM</li></ul>
+            </a>
+            <a class="project reveal" href="https://github.com/josefinco/POM_AGENT_API_SWING" target="_blank" rel="noopener">
+              <h3>POM Agent API</h3>
+              <p>Aplicação de exemplo com funções de agente integradas ao POM/EPM.</p>
+              <ul class="tags"><li>Java</li><li>Swing</li><li>POM / EPM</li></ul>
+            </a>
+            <a class="project reveal" href="https://github.com/josefinco/MovideskWrapper" target="_blank" rel="noopener">
+              <h3>MovideskWrapper</h3>
+              <p>API wrapper para controlar requisições à plataforma de atendimento Movidesk.</p>
+              <ul class="tags"><li>Java</li><li>REST</li></ul>
+            </a>
+            <a class="project reveal" href="https://github.com/josefinco/importContactsbyAPI_POM" target="_blank" rel="noopener">
+              <h3>Import Contacts · POM API</h3>
+              <p>Simulação do uso da API do POM para importação de contatos em campanhas.</p>
+              <ul class="tags"><li>Java</li><li>API</li></ul>
+            </a>
+            <a class="project reveal" href="https://github.com/josefinco/MinimalAPI" target="_blank" rel="noopener">
+              <h3>MinimalAPI</h3>
+              <p>CRUD com Minimal APIs do .NET.</p>
+              <ul class="tags"><li>C#</li><li>.NET</li></ul>
+            </a>
+          </div>
+          <p class="more">
+            <a href="https://github.com/josefinco" target="_blank" rel="noopener">Ver todos no GitHub →</a>
+          </p>
+        </div>
+      </section>
+
+      <!-- CONTATO -->
+      <section id="contato" class="section contact">
+        <div class="container contact-inner reveal">
+          <p class="section-kicker">Contato</p>
+          <h2>Tem um desafio de integração ou de Contact Center?</h2>
+          <p class="section-intro">Estou aberto a conversar sobre oportunidades, projetos e parcerias.</p>
+          <div class="contact-links">
+            <a class="btn btn-primary" href="mailto:josefinco_@hotmail.com?subject=Contato%20via%20josefinco.github.io">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+              josefinco_@hotmail.com
+            </a>
+            <a class="btn btn-ghost" href="https://br.linkedin.com/in/jos%C3%A9-finco-339335a1" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg>
+              LinkedIn
+            </a>
+            <a class="btn btn-ghost" href="https://github.com/josefinco" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1.4-4-2-6-2.5M15 21v-3.5a3 3 0 0 0-.8-2.3c2.7-.3 5.5-1.3 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.3 4.3 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.6 11.6 0 0 0-6 0C6.5 2.5 5.5 2.8 5.5 2.8a4.3 4.3 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.2c0 4.6 2.8 5.7 5.5 6a3 3 0 0 0-.8 2.3V21"/></svg>
+              GitHub
+            </a>
+            <a class="btn btn-ghost" href="https://api.whatsapp.com/send?phone=5511944432365&text=Ol%C3%A1%2C%20vim%20pelo%20seu%20site%20profissional." target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5 5 16a8.5 8.5 0 1 1 3 3z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.4-2-1-1 .8a4 4 0 0 1-2-2l.8-1-1-2z"/></svg>
+              WhatsApp
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>© <span id="ano">2026</span> José Finco</span>
+        <span>São Paulo · Brasil</span>
       </div>
-    </div>
+    </footer>
+
     <script src="script.js"></script>
   </body>
 </html>
