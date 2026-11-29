@@ -177,89 +177,70 @@
         </div>
       </dl>
 
-      <div class="metrics" aria-labelledby="metrics-title">
-        <div class="metrics-intro">
-          <h3 id="metrics-title">O painel que eu acompanho</h3>
-          <p>Seis frentes, com a nomenclatura de mercado, para trocar achismo por diagnóstico. As métricas marcadas como DORA são a base de vazão e estabilidade.</p>
+      <div class="measure" aria-labelledby="measure-title">
+        <div class="measure-intro">
+          <h3 id="measure-title">Como eu meço</h3>
+          <p>Uso as métricas consolidadas no mercado, com DORA como base de vazão e estabilidade, para trocar achismo por diagnóstico e enxergar gargalos antes que virem crise.</p>
         </div>
-
-        <div class="metrics-grid">
-          <div class="metric-group">
-            <h4>Fluxo e produtividade</h4>
-            <ul>
-              <li><strong>Lead Time for Changes <em>DORA</em></strong><span>do primeiro commit à produção</span></li>
-              <li><strong>Deployment Frequency <em>DORA</em></strong><span>lotes pequenos, deploy como rotina</span></li>
-              <li><strong>Cycle Time</strong><span>tempo de desenvolvimento ativo</span></li>
-              <li><strong>WIP</strong><span>limite de trabalho em paralelo</span></li>
-              <li><strong>Flow Efficiency</strong><span>tempo ativo contra tempo em fila</span></li>
-            </ul>
+        <dl class="measure-list">
+          <div>
+            <dt>Fluxo</dt>
+            <dd>Lead time for changes, deployment frequency, cycle time e WIP mostram se o trabalho flui ou fica parado em fila. O ganho quase sempre está em reduzir espera, não em acelerar quem escreve código.</dd>
           </div>
-          <div class="metric-group">
-            <h4>Qualidade e estabilidade</h4>
-            <ul>
-              <li><strong>Change Failure Rate <em>DORA</em></strong><span>deploys que geram falha ou rollback</span></li>
-              <li><strong>Rework Rate <em>DORA</em></strong><span>entregas que voltam para correção</span></li>
-              <li><strong>Bug Density</strong><span>hotspots onde os defeitos se concentram</span></li>
-            </ul>
+          <div>
+            <dt>Qualidade</dt>
+            <dd>Change failure rate e rework rate dizem se a velocidade vem com estabilidade. A concentração de bugs aponta onde vale investir em refatoração.</dd>
           </div>
-          <div class="metric-group">
-            <h4>Arquitetura e evolução técnica</h4>
-            <ul>
-              <li><strong>Pain Score</strong><span>complexidade cruzada com frequência de mudança</span></li>
-              <li><strong>Coupling Factor</strong><span>dependência entre módulos e entre times</span></li>
-            </ul>
+          <div>
+            <dt>Confiabilidade</dt>
+            <dd>MTTR, MTTD e SLOs com error budget definem quanto risco podemos assumir para inovar e quão rápido nos recuperamos quando algo falha.</dd>
           </div>
-          <div class="metric-group">
-            <h4>Confiabilidade e SRE</h4>
-            <ul>
-              <li><strong>MTTR <em>DORA</em></strong><span>tempo para restaurar o serviço</span></li>
-              <li><strong>MTTD</strong><span>tempo até o time perceber a falha</span></li>
-              <li><strong>SLOs e Error Budget</strong><span>quanto risco podemos gastar inovando</span></li>
-            </ul>
+          <div>
+            <dt>Arquitetura</dt>
+            <dd>Complexidade cruzada com frequência de mudança e o acoplamento entre módulos orientam a dívida técnica com argumentos que produto e negócio entendem.</dd>
           </div>
-          <div class="metric-group">
-            <h4>Pessoas e cultura</h4>
-            <ul>
-              <li><strong>Team Mood Index</strong><span>indicador antecedente de burnout e saída</span></li>
-              <li><strong>Bus Factor</strong><span>conhecimento distribuído, sem heróis</span></li>
-            </ul>
+          <div>
+            <dt>Pessoas</dt>
+            <dd>Moral do time e bus factor são sinais antecipados: mostram risco de desgaste e de conhecimento concentrado antes que afetem a entrega.</dd>
           </div>
-          <div class="metric-group">
-            <h4>IA no ciclo de software</h4>
-            <ul>
-              <li><strong>AI Adoption Rate</strong><span>uso de IA distribuído pelo time</span></li>
-              <li><strong>Review Efficiency</strong><span>se a IA reduz o tempo de code review</span></li>
-              <li><strong>Context Collapse</strong><span>código aceito sem ser entendido</span></li>
-            </ul>
+          <div>
+            <dt>IA no desenvolvimento</dt>
+            <dd>Adoção, eficiência de code review e retrabalho mostram se a IA está gerando valor ou apenas volume.</dd>
           </div>
-        </div>
+        </dl>
       </div>
 
-      <div class="methods">
-        <div>
-          <h3>Planejamento e fluxo</h3>
-          <p>OKRs, roadmap Now, Next e Later, Scrum e Kanban com limite de WIP. Conduzo planning, review e retro das squads.</p>
+      <div class="measure" aria-labelledby="practice-title">
+        <div class="measure-intro">
+          <h3 id="practice-title">Como eu organizo o trabalho</h3>
+          <p>Práticas que mantêm os times autônomos, previsíveis e seguros para entregar com frequência.</p>
         </div>
-        <div>
-          <h3>Organização de times</h3>
-          <p>Team Topologies para definir fronteiras entre squads de produto e plataforma e reduzir acoplamento entre times.</p>
-        </div>
-        <div>
-          <h3>Decisão técnica</h3>
-          <p>ADRs, desenhos HLA e HLD e passagem por comitê de arquitetura antes de decisões estruturais.</p>
-        </div>
-        <div>
-          <h3>Dívida técnica</h3>
-          <p>Priorizada por hotspots e Pain Score, para refatorar onde o time mais perde tempo, com argumento que produto entende.</p>
-        </div>
-        <div>
-          <h3>Entrega segura</h3>
-          <p>PRs pequenos, feature flags, canary deploys, rollback rápido e postmortems sem culpa.</p>
-        </div>
-        <div>
-          <h3>Engenharia de IA</h3>
-          <p>Evals antes do deploy, observabilidade dos agentes em produção, custo por conversa como métrica e revisão humana do que a IA gera.</p>
-        </div>
+        <dl class="measure-list">
+          <div>
+            <dt>Planejamento</dt>
+            <dd>OKRs, roadmap Now, Next e Later, Scrum e Kanban com limite de WIP. Conduzo planning, review e retro das squads.</dd>
+          </div>
+          <div>
+            <dt>Times</dt>
+            <dd>Team Topologies para definir fronteiras entre squads de produto e plataforma e reduzir dependências entre times.</dd>
+          </div>
+          <div>
+            <dt>Decisões técnicas</dt>
+            <dd>ADRs, desenhos HLA e HLD e passagem por comitê de arquitetura antes de decisões estruturais.</dd>
+          </div>
+          <div>
+            <dt>Dívida técnica</dt>
+            <dd>Priorizada pelos pontos do código onde o time mais perde tempo, com argumento que produto entende.</dd>
+          </div>
+          <div>
+            <dt>Entrega segura</dt>
+            <dd>PRs pequenos, feature flags, canary deploys, rollback rápido e postmortems sem culpa.</dd>
+          </div>
+          <div>
+            <dt>Engenharia de IA</dt>
+            <dd>Evals antes do deploy, observabilidade dos agentes em produção, custo por conversa como métrica e revisão humana do que a IA gera.</dd>
+          </div>
+        </dl>
       </div>
     </section>
 
